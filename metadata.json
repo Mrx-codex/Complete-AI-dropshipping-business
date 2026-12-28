@@ -1,0 +1,6 @@
+{
+  "name": "AI Dropshipping Autopilot",
+  "description": "Supplier-fulfilled dropshipping operations platform with Gemini AI product research, CJdropshipping connector, Konnect payments, backend spending controls, marketing studio, financial ledger, and independent storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

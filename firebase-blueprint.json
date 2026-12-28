@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile without self-assigned RBAC fields.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Private dropshipping catalog item with supplier costs, margins, and approval state.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "category": { "type": "string", "maxLength": 80 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "supplierProductId": { "type": "string", "maxLength": 128 },
+        "supplierVariantId": { "type": "string", "maxLength": 128 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "supplierCostUsd": { "type": "number" },
+        "shippingCostUsd": { "type": "number" },
+        "priceUsd": { "type": "number" },
+        "priceEur": { "type": "number" },
+        "paymentFeePct": { "type": "number" },
+        "refundReservePct": { "type": "number" },
+        "taxPct": { "type": "number" },
+        "stockQuantity": { "type": "integer" },
+        "deliveryDaysMin": { "type": "integer" },
+        "deliveryDaysMax": { "type": "integer" },
+        "score": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["draft", "pending_approval", "approved", "rejected", "archived"] },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "variantsSummary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "supplierCostUsd", "shippingCostUsd", "priceUsd", "priceEur", "approvalStatus", "published", "isDemo", "createdAt", "updatedAt"]
+    },
+    "StorefrontProduct": {
+      "title": "StorefrontProduct",
+      "description": "Publicly visible product listing excluding supplier cost, margins, and internal IDs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "priceUsd": { "type": "number" },
+        "priceEur": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "deliveryDaysMin": { "type": "integer" },
+        "deliveryDaysMax": { "type": "integer" },
+        "variantsSummary": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "category", "priceUsd", "priceEur", "inStock", "published", "isDemo", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Supplier connector registry entry (no secret API keys stored here).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "providerType": { "type": "string", "enum": ["cjdropshipping", "custom_api", "manual"] },
+        "status": { "type": "string", "enum": ["connected", "disconnected", "pending_credentials", "paused"] },
+        "allowed": { "type": "boolean" },
+        "regions": { "type": "string", "maxLength": 200 },
+        "avgLeadDays": { "type": "string", "maxLength": 40 },
+        "balanceUsd": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "providerType", "status", "allowed", "balanceUsd", "createdAt", "updatedAt"]
+    },
+    "ResearchReport": {
+      "title": "ResearchReport",
+      "description": "Saved Gemini AI product research report with transparent score breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "query": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "totalScore": { "type": "integer" },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "dataSource": { "type": "string", "maxLength": 120 },
+        "estimatedPriceUsd": { "type": "number" },
+        "estimatedCostUsd": { "type": "number" },
+        "estimatedShippingUsd": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 2500 },
+        "evidenceNotes": { "type": "string", "maxLength": 2500 },
+        "marketingAngles": { "type": "string", "maxLength": 1500 },
+        "imported": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "query", "productName", "totalScore", "confidence", "dataSource", "imported", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with payment verification, supplier fulfillment state, and idempotency key.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "idempotencyKey": { "type": "string", "minLength": 6, "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "destinationCountry": { "type": "string", "maxLength": 60 },
+        "shippingAddress": { "type": "string", "maxLength": 400 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 180 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "quantity": { "type": "integer" },
+        "displayCurrency": { "type": "string", "enum": ["USD", "EUR"] },
+        "totalRevenueUsd": { "type": "number" },
+        "supplierCostUsd": { "type": "number" },
+        "shippingCostUsd": { "type": "number" },
+        "paymentFeeUsd": { "type": "number" },
+        "expectedProfitUsd": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "pending_verification", "verified_paid", "failed", "refunded"] },
+        "fulfillmentStatus": { "type": "string", "enum": ["awaiting_payment", "awaiting_approval", "ready_to_submit", "paused_spending_limit", "paused_stock", "submitted_to_supplier", "in_transit", "delivered", "cancelled"] },
+        "trackingNumber": { "type": "string", "maxLength": 120 },
+        "supplierOrderId": { "type": "string", "maxLength": 120 },
+        "isDemo": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "orderNumber", "idempotencyKey", "customerName", "customerEmail", "destinationCountry", "productTitle", "quantity", "displayCurrency", "totalRevenueUsd", "supplierCostUsd", "shippingCostUsd", "paymentFeeUsd", "expectedProfitUsd", "paymentStatus", "fulfillmentStatus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "MarketingCampaign": {
+      "title": "MarketingCampaign",
+      "description": "AI-generated marketing pack with approval gating before publishing.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productTitle": { "type": "string", "maxLength": 180 },
+        "channel": { "type": "string", "enum": ["tiktok", "instagram", "youtube_shorts", "pinterest"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "hook": { "type": "string", "maxLength": 500 },
+        "scriptBody": { "type": "string", "maxLength": 6000 },
+        "caption": { "type": "string", "maxLength": 1200 },
+        "hashtags": { "type": "string", "maxLength": 500 },
+        "cta": { "type": "string", "maxLength": 300 },
+        "scheduledDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "pending_approval", "approved", "scheduled", "published_external"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productTitle", "channel", "title", "status", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Financial ledger line separating estimated from actual revenue and expenses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entryType": { "type": "string", "enum": ["revenue", "supplier_cost", "shipping", "payment_fee", "refund", "tax", "operating_cost"] },
+        "amountUsd": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "isEstimated": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "entryDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "entryType", "amountUsd", "description", "isEstimated", "isDemo", "entryDate", "createdAt"]
+    },
+    "AutomationRun": {
+      "title": "AutomationRun",
+      "description": "Execution history entry for daily or weekly automation workflows.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workflowName": { "type": "string", "maxLength": 120 },
+        "cadence": { "type": "string", "enum": ["daily", "weekly", "manual"] },
+        "status": { "type": "string", "enum": ["completed", "skipped_unconfigured", "paused", "failed"] },
+        "summary": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workflowName", "cadence", "status", "summary", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer service thread with escalation flag.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "orderNumber": { "type": "string", "maxLength": 64 },
+        "question": { "type": "string", "maxLength": 1500 },
+        "aiDraftReply": { "type": "string", "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["open", "draft_ready", "escalated", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "customerName", "question", "status", "createdAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Spending control limits, store preferences, and automation toggles.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "maxSupplierOrderCostUsd": { "type": "number" },
+        "maxDailySpendingUsd": { "type": "number" },
+        "maxWeeklySpendingUsd": { "type": "number" },
+        "minExpectedProfitUsd": { "type": "number" },
+        "minProfitMarginPct": { "type": "number" },
+        "maxRefundExposureUsd": { "type": "number" },
+        "requireHumanApproval": { "type": "boolean" },
+        "demoModeEnabled": { "type": "boolean" },
+        "automationsPaused": { "type": "boolean" },
+        "defaultDisplayCurrency": { "type": "string", "enum": ["USD", "EUR"] },
+        "eurPerUsd": { "type": "number" },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "maxSupplierOrderCostUsd", "maxDailySpendingUsd", "maxWeeklySpendingUsd", "minExpectedProfitUsd", "minProfitMarginPct", "maxRefundExposureUsd", "requireHumanApproval", "demoModeEnabled", "automationsPaused", "defaultDisplayCurrency", "eurPerUsd", "storeName", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit record for payments, orders, refunds, supplier actions, publishing, and settings changes.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["payment", "order", "refund", "supplier", "product_publish", "settings", "marketing", "auth"] },
+        "action": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "actorEmail", "category", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private operator profile." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Private dropshipping product catalog." },
+    "/storefrontProducts/{productId}": { "schema": { "$ref": "#/entities/StorefrontProduct" }, "description": "Public storefront product catalog (no costs/PII)." },
+    "/suppliers/{supplierId}": { "schema": { "$ref": "#/entities/Supplier" }, "description": "Supplier registry." },
+    "/researchReports/{reportId}": { "schema": { "$ref": "#/entities/ResearchReport" }, "description": "AI product research reports." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders and fulfillment state." },
+    "/marketingCampaigns/{campaignId}": { "schema": { "$ref": "#/entities/MarketingCampaign" }, "description": "AI marketing scripts and content calendar." },
+    "/ledgerEntries/{entryId}": { "schema": { "$ref": "#/entities/LedgerEntry" }, "description": "Financial ledger entries." },
+    "/automationRuns/{runId}": { "schema": { "$ref": "#/entities/AutomationRun" }, "description": "Scheduled workflow execution history." },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Customer support threads." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/WorkspaceSettings" }, "description": "Spending control and workspace configuration." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable append-only audit trail." }
+  }
+}
